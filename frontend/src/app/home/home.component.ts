@@ -323,12 +323,12 @@ export class HomeComponent {
 
 	/**
 	 * Calcule dynamiquement le nombre d'années d'expérience professionnelle
-	 * depuis le début de carrière (février 2022).
+	 * depuis le début de carrière (janvier 2022).
 	 *
 	 * @returns {number} Nombre d'années complètes d'expérience
 	 */
 	private calculateExperience(): number {
-		const start = new Date(2022, 1); // février 2022
+		const start = new Date(2022, 0); // janvier 2022
 		const now = new Date();
 
 		let years = now.getFullYear() - start.getFullYear();

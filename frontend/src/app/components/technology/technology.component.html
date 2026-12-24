@@ -1,6 +1,6 @@
 <div class="flex justify-center items-center select-none min-h-[100px]">
     <button type="button" class="site-icon-card w-full min-w-0"
-        (click)="this.commonService.showModal('modal' + label)" aria-haspopup="dialog" [attr.aria-label]="'Afficher mon expérience avec ' + label">
+        (click)="this.commonService.showModal('modal' + label)" aria-haspopup="dialog" [attr.aria-label]="'Afficher mon expérience : ' + label">
         <iconify-icon [icon]="iconClass" class="min-h-[44px] text-[2.75rem] text-gray-700" aria-hidden="true"></iconify-icon>
         <div class="text-sm font-medium w-full text-center">{{ label }}</div>
     </button>
@@ -12,7 +12,7 @@
         <div class="text-center">
             <iconify-icon [icon]="iconClass" class="text-[2.75rem] text-gray-700" aria-hidden="true"></iconify-icon>
             <div class="m-0 mb-4 font-semibold text-gray-800 text-lg tracking-wider">
-                Mon expérience avec {{label}}
+                Mon expérience : {{label}}
             </div>
         </div>
         <form class="lg:hidden" method="dialog">

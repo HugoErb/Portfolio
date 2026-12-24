@@ -1,6 +1,8 @@
 # Portfolio de Hugo Eribon
 
-Portfolio professionnel de Hugo Eribon, ingénieur études et développement.
+Portfolio professionnel de Hugo Eribon, Tech Lead et développeur full-stack Python, AWS, Angular et TypeScript, basé à Pau (France).
+
+Ingénieur études et développement chez Sopra Steria, Tech Lead de 12 projets cloud AWS en Python et C# .NET, référent IA de l'agence de Pau. Certifié AWS Certified Developer - Associate, PCAP et PCEP.
 
 - [Accueil](https://hugoeribon.fr/home)
 - [Mentions légales](https://hugoeribon.fr/legal-information)

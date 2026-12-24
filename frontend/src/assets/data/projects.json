@@ -4,15 +4,29 @@
             "imgPath": "../../assets/imgs/projects/aimdisplay.webp",
             "srcSet": "../../assets/imgs/projects/aimdisplay-480.webp 480w, ../../assets/imgs/projects/aimdisplay-720.webp 720w, ../../assets/imgs/projects/aimdisplay-960.webp 960w",
             "name": "Aim Display",
-            "description": "Application Angular, TypeScript et Electron pour gérer les compétitions de tir sportif, accompagnée d'un site vitrine dédié.",
+            "description": "Application de bureau Angular et Electron pour gérer des compétitions de tir sportif, avec classement en direct.",
             "link": "https://github.com/HugoErb/AimDisplay"
         },
         {
             "imgPath": "../../assets/imgs/projects/poker.webp",
             "srcSet": "../../assets/imgs/projects/poker-480.webp 480w, ../../assets/imgs/projects/poker-720.webp 720w, ../../assets/imgs/projects/poker-960.webp 960w",
             "name": "Poker HL",
-            "description": "Application Angular permettant de s'entraîner au Poker, voir ses statistiques et gérer ses ranges d'actions.",
+            "description": "Application Angular co-développée pour s'entraîner au poker, suivre ses statistiques et gérer ses ranges d'actions.",
             "link": "https://github.com/lucasbaylon/PokerHL"
+        },
+        {
+            "imgPath": "../../assets/imgs/projects/bento-desk.webp",
+            "srcSet": "../../assets/imgs/projects/bento-desk-480.webp 480w, ../../assets/imgs/projects/bento-desk-720.webp 720w, ../../assets/imgs/projects/bento-desk-960.webp 960w",
+            "name": "Bento Desk",
+            "description": "Application Windows open source en Rust qui range les icônes du bureau dans des boîtes translucides et personnalisables.",
+            "link": "https://github.com/HugoErb/Bento-Desk"
+        },
+        {
+            "imgPath": "../../assets/imgs/projects/solinova.webp",
+            "srcSet": "../../assets/imgs/projects/solinova-480.webp 480w, ../../assets/imgs/projects/solinova-720.webp 720w, ../../assets/imgs/projects/solinova-960.webp 960w",
+            "name": "SoliNova",
+            "description": "Solitaire Android développé avec Flutter, hors ligne et sans publicité : Klondike, Spider et FreeCell.",
+            "link": "https://github.com/HugoErb/SoliNova"
         },
         {
             "imgPath": "../../assets/imgs/projects/dofus.webp",
@@ -24,7 +38,7 @@
             "imgPath": "../../assets/imgs/projects/pokeludik.webp",
             "srcSet": "../../assets/imgs/projects/pokeludik-480.webp 480w, ../../assets/imgs/projects/pokeludik-720.webp 720w, ../../assets/imgs/projects/pokeludik-960.webp 960w",
             "name": "PokeLudik",
-            "description": "Application Angular de mini-jeux Pokémon en solo et multijoueur, avec authentification, amis, salons etc...",
+            "description": "Application Angular de mini-jeux Pokémon en solo et en multijoueur temps réel, avec comptes, amis et salons.",
             "link": "https://github.com/HugoErb/PokeLudik"
         },
         {
@@ -43,7 +57,7 @@
         {
             "imgPath": "../../assets/imgs/projects/safesec.webp",
             "name": "Site de Safesec Formation",
-            "description": "Un site développé pour l'activité professionelle d'un formateur, avec Angular, Typescript et autre.",
+            "description": "Site Angular et TypeScript développé pour l'activité professionnelle d'un formateur en sécurité.",
             "link": "https://github.com/HugoErb/Site-SAFESEC-Formation"
         },
         {
@@ -66,16 +80,11 @@
             "link": "https://github.com/HugoErb/Nameless-Game"
         },
         {
-            "imgPath": "../../assets/imgs/projects/bot.webp",
-            "name": "Bot Low Rake",
-            "description": "Une intelligence automatisée sous Python pour Discord, alertant sur des paris sportifs à fort rendement.",
-            "link": "https://github.com/HugoErb/Scrapping-Low-Rake"
-        },
-        {
-            "imgPath": "../../assets/imgs/projects/bet.webp",
-            "name": "Scrapping Best Bet",
-            "description": "Un outil Python conçu pour identifier et classer les paris journaliers les plus rentables selon les bookmakers.",
-            "link": "https://github.com/HugoErb/Scrapping-Best-Daily-Bet"
+            "imgPath": "../../assets/imgs/projects/trackmania-tracker.webp",
+            "srcSet": "../../assets/imgs/projects/trackmania-tracker-480.webp 480w, ../../assets/imgs/projects/trackmania-tracker-720.webp 720w, ../../assets/imgs/projects/trackmania-tracker-960.webp 960w",
+            "name": "TrackMania Player Tracker",
+            "description": "Outil Python et Playwright qui parcourt les cartes récentes de TrackMania pour retrouver celles où figure un joueur suivi.",
+            "link": "https://github.com/HugoErb/TrackManiaPlayerTracker"
         },
         {
             "imgPath": "../../assets/imgs/projects/logo_sdcs.webp",
