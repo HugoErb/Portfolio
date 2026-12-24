@@ -206,6 +206,13 @@
 			linear-gradient(to bottom, #fff, #f9fafb);
 	}
 
+	/* Projets 3 et 4 d'une page, masqués dès le HTML pré-rendu sous le seuil de updateItemsPerPage(). */
+	@media (max-width: 1280px) {
+		.large-screen-project {
+			display: none;
+		}
+	}
+
 	.site-section-dark {
 		@apply relative overflow-hidden border-y border-gray-700/70 bg-gray-900 text-gray-100;
 		background-image:

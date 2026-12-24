@@ -4,6 +4,6 @@ Portfolio professionnel de Hugo Eribon, Tech Lead et développeur full-stack Pyt
 
 Ingénieur études et développement chez Sopra Steria, Tech Lead de 12 projets cloud AWS en Python et C# .NET, référent IA de l'agence de Pau. Certifié AWS Certified Developer - Associate, PCAP et PCEP.
 
-- [Accueil](https://hugoeribon.fr/home)
+- [Accueil](https://hugoeribon.fr/)
 - [Mentions légales](https://hugoeribon.fr/legal-information)
 - [Plan du site](https://hugoeribon.fr/sitemap.xml)

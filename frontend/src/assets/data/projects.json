@@ -69,6 +69,7 @@
         },
         {
             "imgPath": "../../assets/imgs/projects/tiktok.webp",
+            "srcSet": "../../assets/imgs/projects/tiktok-480.webp 480w, ../../assets/imgs/projects/tiktok-720.webp 720w, ../../assets/imgs/projects/tiktok-960.webp 960w",
             "name": "Tik Tok Dynamic Lives",
             "description": "Un outil Angular et Python permettant de rendre des lives Tik Tok réactifs aux dons des viewers.",
             "link": "https://github.com/HugoErb/TikTok-Live-Project"
@@ -88,6 +89,7 @@
         },
         {
             "imgPath": "../../assets/imgs/projects/logo_sdcs.webp",
+            "srcSet": "../../assets/imgs/projects/logo_sdcs-480.webp 480w, ../../assets/imgs/projects/logo_sdcs.webp 898w",
             "name": "Site de la S.D.C.S",
             "description": "Un site internet développé pour une association de self défense, combat et secours aux victimes.",
             "link": "https://github.com/HugoErb/Site-S.D.C.S"
@@ -101,6 +103,7 @@
         },
         {
             "imgPath": "../../assets/imgs/projects/mastermind.webp",
+            "srcSet": "../../assets/imgs/projects/mastermind-480.webp 480w, ../../assets/imgs/projects/mastermind-720.webp 720w, ../../assets/imgs/projects/mastermind-960.webp 960w",
             "name": "Mastermind",
             "description": "Jeu du Mastermind, avec solveur basé sur l'algorithme de Knuth, codé en Python.",
             "link": "https://github.com/HugoErb/Mastermind"

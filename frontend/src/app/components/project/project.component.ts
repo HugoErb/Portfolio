@@ -1,8 +1,9 @@
 import { Component, Input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
     selector: 'app-project',
-    imports: [],
+    imports: [NgTemplateOutlet],
     templateUrl: './project.component.html'
 })
 export class ProjectComponent {

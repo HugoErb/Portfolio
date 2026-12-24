@@ -2,6 +2,8 @@ import { ChangeDetectorRef, Component, HostListener, inject, PLATFORM_ID } from 
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { CommonService } from '../common.service';
+import { SeoService } from '../seo.service';
+import { buildHomeStructuredData } from './home.structured-data';
 import { TechnologyComponent } from '../components/technology/technology.component';
 import { CertificationComponent } from '../components/certification/certification.component';
 import { ProjectComponent } from '../components/project/project.component';
@@ -55,6 +57,7 @@ export class HomeComponent {
 		private http: HttpClient,
 		private changeDetectorRef: ChangeDetectorRef,
 		protected commonService: CommonService,
+		private seoService: SeoService,
 	) {}
 
 	yearsExperience: number = 4;
@@ -65,7 +68,6 @@ export class HomeComponent {
 	elementsConfig = {
 		technos: {
 			items: [] as Technology[],
-			visibleItems: [] as Technology[],
 			currentPage: 0,
 			itemsPerPage: 6,
 			swipeLeftOut: false,
@@ -76,7 +78,6 @@ export class HomeComponent {
 		},
 		certifs: {
 			items: [] as Certification[],
-			visibleItems: [] as Certification[],
 			currentPage: 0,
 			itemsPerPage: 3,
 			swipeLeftOut: false,
@@ -87,7 +88,6 @@ export class HomeComponent {
 		},
 		projects: {
 			items: [] as Project[],
-			visibleItems: [] as Project[],
 			currentPage: 0,
 			itemsPerPage: 4,
 			swipeLeftOut: false,
@@ -100,6 +100,7 @@ export class HomeComponent {
 
 	ngOnInit() {
 		this.yearsExperience = this.calculateExperience();
+		this.setSeo();
 
 		this.loadAssets('projects');
 		this.loadAssets('technos');
@@ -112,6 +113,20 @@ export class HomeComponent {
 				this.scrollToSection(this.activatedRoute.snapshot.params['redirectionSection']);
 			}
 		}
+	}
+
+	private setSeo(): void {
+		const title = 'Hugo Eribon - Tech Lead et développeur full-stack';
+		const description =
+			'Hugo Eribon, Tech Lead et développeur full-stack Python, AWS, Angular et TypeScript à Pau. Découvrez mes projets, mes compétences et mon parcours.';
+
+		this.seoService.setPage({
+			title,
+			description,
+			socialDescription: 'Tech Lead et développeur full-stack Python, AWS, Angular et TypeScript à Pau. Découvrez mes projets, mes compétences et mon parcours.',
+			path: '/',
+			structuredData: buildHomeStructuredData(title, description),
+		});
 	}
 
 	/**
@@ -136,10 +151,8 @@ export class HomeComponent {
 		const screenWidth = window.innerWidth;
 		if (screenWidth <= 1280) {
 			this.elementsConfig.projects.itemsPerPage = 2;
-			this.updateVisibleElements('projects');
 		} else {
 			this.elementsConfig.projects.itemsPerPage = 4;
-			this.updateVisibleElements('projects');
 		}
 	}
 
@@ -180,8 +193,6 @@ export class HomeComponent {
 				this.elementsConfig.projects.items = projectsData.projects;
 				break;
 		}
-
-		this.updateVisibleElements(type);
 	}
 
 	sendContactMessage(): void {
@@ -260,13 +271,14 @@ export class HomeComponent {
 	}
 
 	/**
-	 * Met à jour les éléments visibles pour la ressource donnée.
-	 * @param resourceType - Le type de ressource pour lequel mettre à jour les éléments visibles.
+	 * Indique si un élément appartient à la page affichée. Tous les éléments restent
+	 * présents dans le HTML ; seuls ceux des autres pages sont masqués.
+	 * @param type - Le type d'éléments concerné ("technos", "certifs" ou "projects").
+	 * @param index - La position de l'élément dans la liste complète.
 	 */
-	updateVisibleElements(resourceType: 'projects' | 'technos' | 'certifs') {
-		const config = this.elementsConfig[resourceType];
-		const startIndex = config.currentPage * config.itemsPerPage;
-		config.visibleItems = config.items.slice(startIndex, startIndex + config.itemsPerPage);
+	isOnCurrentPage(type: 'technos' | 'certifs' | 'projects', index: number): boolean {
+		const { currentPage, itemsPerPage } = this.elementsConfig[type];
+		return Math.floor(index / itemsPerPage) === currentPage;
 	}
 
 	/**
@@ -281,7 +293,6 @@ export class HomeComponent {
 
 			setTimeout(() => {
 				config.currentPage++;
-				this.updateVisibleElements(type);
 				config.swipeLeftOut = false;
 				config.swipeLeftIn = true;
 				this.changeDetectorRef.markForCheck();
@@ -307,7 +318,6 @@ export class HomeComponent {
 
 			setTimeout(() => {
 				config.currentPage--;
-				this.updateVisibleElements(type);
 				config.swipeRightOut = false;
 				config.swipeRightIn = true;
 				this.changeDetectorRef.markForCheck();

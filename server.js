@@ -6,6 +6,8 @@ const { Resend } = require('resend');
 
 const PORT = process.env.PORT || 3002;
 const isProduction = process.env.NODE_ENV === 'production';
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://hugoeribon.fr').replace(/\/$/, '');
+const WWW_HOSTNAME = `www.${new URL(SITE_ORIGIN).hostname}`;
 const app = express();
 
 app.disable('x-powered-by');
@@ -17,6 +19,19 @@ app.use((req, res, next) => {
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     if (isProduction) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     next();
+});
+
+// Une seule adresse par page : domaine sans www, sans « / » final, sans /home ni index.html.
+app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const isWww = isProduction && req.hostname === WWW_HOSTNAME;
+    let pagePath = req.path.replace(/\/index(?:\.csr)?\.html$/, '/').replace(/\/+$/, '') || '/';
+    if (pagePath === '/home') pagePath = '/';
+    if (!isWww && pagePath === req.path) return next();
+
+    const queryIndex = req.originalUrl.indexOf('?');
+    const query = queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex);
+    return res.redirect(301, `${isProduction ? SITE_ORIGIN : ''}${pagePath}${query}`);
 });
 
 const contactLimiter = rateLimit({
@@ -38,7 +53,7 @@ const getAllowedOrigin = (req) => `${isProduction ? 'https' : req.protocol}://${
 
 app.post('/api/contact', express.json({ limit: '10kb', type: 'application/json' }), contactLimiter, async (req, res) => {
     const origin = req.get('origin');
-    const allowedOrigin = isProduction ? (process.env.SITE_ORIGIN || 'https://hugoeribon.fr') : getAllowedOrigin(req);
+    const allowedOrigin = isProduction ? SITE_ORIGIN : getAllowedOrigin(req);
     if (!allowedOrigin) return res.status(503).json({ message: 'Le formulaire est momentanément indisponible.' });
     if (!origin || origin !== allowedOrigin.replace(/\/$/, '')) return res.status(403).json({ message: 'Requête non autorisée.' });
 
@@ -86,7 +101,7 @@ app.post('/api/contact', express.json({ limit: '10kb', type: 'application/json' 
             to: [senderEmail],
             replyTo: ADMIN_EMAIL,
             subject: 'Votre message a bien été reçu',
-            text: `Bonjour ${senderName},\n\nJ’ai bien reçu votre message et vous remercie de m’avoir contacté. Je vais l’étudier et reviendrai vers vous dans les meilleurs délais.\n\nEn attendant, vous pouvez découvrir mon travail :\n- Portfolio : https://hugoeribon.fr/home\n- LinkedIn : https://linkedin.com/in/hugo-eribon\n- GitHub : https://github.com/HugoErb\n\nCordialement,\nHugo Eribon`,
+            text: `Bonjour ${senderName},\n\nJ’ai bien reçu votre message et vous remercie de m’avoir contacté. Je vais l’étudier et reviendrai vers vous dans les meilleurs délais.\n\nEn attendant, vous pouvez découvrir mon travail :\n- Portfolio : https://hugoeribon.fr/\n- LinkedIn : https://linkedin.com/in/hugo-eribon\n- GitHub : https://github.com/HugoErb\n\nCordialement,\nHugo Eribon`,
             headers: { 'X-Entity-Ref-ID': crypto.randomUUID() },
         }).then(({ error: acknowledgementError }) => {
             if (acknowledgementError) {
@@ -108,10 +123,13 @@ if (process.env.NODE_ENV !== 'dev') {
         res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(path.join(distDir, page, 'index.html'));
     };
-    app.get('/home', sendPage('home'));
+    app.get('/', sendPage(''));
     app.get('/legal-information', sendPage('legal-information'));
-    app.use(express.static(distDir, { setHeaders: (res, filePath) => {
+    app.use(express.static(distDir, { redirect: false, setHeaders: (res, filePath) => {
         if (/-[A-Z0-9]{8}\.(?:js|css)$/.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        // Noms de fichiers sans empreinte : renommer une image ou une police pour forcer sa mise à jour.
+        else if (filePath.endsWith('.woff2')) res.setHeader('Cache-Control', 'public, max-age=31536000');
+        else if (/\.(?:webp|png|ico)$/.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=2592000');
     }}));
     app.get('/{*splat}', (req, res) => {
         res.setHeader('Cache-Control', 'no-cache');

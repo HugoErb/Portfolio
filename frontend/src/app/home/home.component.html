@@ -44,7 +44,9 @@
             class="absolute -z-10 size-[320px] rounded-full border border-white/80 bg-gray-200/80 shadow-[0_30px_80px_rgba(15,23,42,0.15),inset_0_1px_0_rgba(255,255,255,0.8)] sm:size-[370px] lg:size-[400px] xl:size-[540px]"
           ></div>
           <img
-            src="../../assets/imgs/dev.webp"
+            src="/assets/imgs/dev.webp"
+            srcset="/assets/imgs/dev-480.webp 480w, /assets/imgs/dev-768.webp 768w, /assets/imgs/dev.webp 1024w"
+            sizes="(min-width: 1280px) 550px, (min-width: 1024px) 420px, (min-width: 640px) 380px, 330px"
             width="550"
             height="550"
             alt="Illustration d’un développeur devant son ordinateur"
@@ -77,8 +79,10 @@
 					}"
           class="grid max-w-5xl items-center gap-6 overflow-hidden py-10 md:py-14 lg:gap-8 xl:grid-cols-2"
           >
-          @for (project of elementsConfig.projects.visibleItems; track project) {
+          @for (project of elementsConfig.projects.items; track $index) {
             <app-project
+              [class.hidden]="!isOnCurrentPage('projects', $index)"
+              [class.large-screen-project]="$index % 4 > 1 && elementsConfig.projects.itemsPerPage === 4"
               [imgPath]="project.imgPath"
               [srcSet]="project.srcSet ?? ''"
               [name]="project.name"
@@ -150,8 +154,9 @@
 					}"
         class="mx-auto grid w-full max-w-[33rem] grid-cols-3 gap-1 overflow-hidden"
         >
-        @for (technology of elementsConfig.technos.visibleItems; track technology) {
+        @for (technology of elementsConfig.technos.items; track $index) {
           <app-technology
+            [class.hidden]="!isOnCurrentPage('technos', $index)"
             [iconClass]="technology.iconClass"
             [label]="technology.label"
             [description]="technology.description"
@@ -203,8 +208,8 @@
 
 <section id="certifications" class="site-section site-section-dark">
   <div class="site-shell grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
-    <!-- Titre et sous titre de la section des certifications pour les petits écrans -->
-    <div class="space-y-3 lg:hidden">
+    <!-- Titre et sous-titre de la section des certifications : au-dessus sur petit écran, à droite sur grand écran -->
+    <div class="space-y-3 lg:order-last lg:ml-4">
       <h2 class="site-heading-dark">Diplômes &amp; Certifications</h2>
       <p class="site-copy-dark max-w-[600px]">
         J'ai obtenu, au cours de mon parcours professionnel, plusieurs diplômes et certifications témoignant de mon expertise dans divers
@@ -222,8 +227,9 @@
 					}"
         class="mx-auto grid w-full max-w-[33rem] grid-cols-3 gap-1 overflow-hidden"
         >
-        @for (certif of elementsConfig.certifs.visibleItems; track certif) {
+        @for (certif of elementsConfig.certifs.items; track $index) {
           <app-certification
+            [class.hidden]="!isOnCurrentPage('certifs', $index)"
             [imgPath]="certif.imgPath"
             [srcSet]="certif.srcSet ?? ''"
             [label]="certif.label"
@@ -271,15 +277,6 @@
       (navigateLeft)="prevPage($event)"
       (navigateRight)="nextPage($event)"
     ></app-page-navigation-button>
-
-    <!-- Titre et sous titre de la section des certifications pour les grands écrans -->
-    <div class="ml-4 hidden space-y-3 lg:block">
-      <h2 class="site-heading-dark">Diplômes &amp; Certifications</h2>
-      <p class="site-copy-dark max-w-[600px]">
-        J'ai obtenu, au cours de mon parcours professionnel, plusieurs diplômes et certifications témoignant de mon expertise dans divers
-        domaines et technologies.
-      </p>
-    </div>
   </div>
 </section>
 
@@ -483,7 +480,7 @@
             </div>
             <div class="dui-timeline-start">
               <time>2017 - 2019</time>
-              <div class="text-lg font-bold leading-snug text-gray-900">
+              <h3 class="text-wrap text-lg font-bold leading-snug text-gray-900">
                 <a
                   href="https://www.lycee-saint-john-perse.fr/bts-services-informatiques-aux-orga"
                   target="_blank"
@@ -492,7 +489,7 @@
                   >
                   BTS SIO SLAM
                 </a>
-              </div>
+              </h3>
               <div class="mb-3 border-b border-gray-100 pb-3 text-sm font-medium text-gray-500">Pau, Lycée Saint John Perse</div>
               Le BTS Services Informatiques aux Organisations, spécialité SLAM (Solutions Logicielles et Applications Métiers) est un
               diplôme de niveau Bac+2 qui forme les étudiants à concevoir, développer et maintenir des applications informatiques, tout
@@ -514,7 +511,7 @@
               </div>
               <div class="dui-timeline-end">
                 <time>2019 - 2020</time>
-                <div class="text-lg font-bold leading-snug text-gray-900">
+                <h3 class="text-wrap text-lg font-bold leading-snug text-gray-900">
                   <a
                     href="https://formation.univ-pau.fr/fr/catalogue/sciences-technologies-sante-STS/licence-XA/licence-informatique-L3VENPWZ/l1-l2-et-l3-parcours-informatique-L3VEOQMB.html"
                     target="_blank"
@@ -523,7 +520,7 @@
                     >
                     Licence informatique
                   </a>
-                </div>
+                </h3>
                 <div class="mb-3 border-b border-gray-100 pb-3 text-sm font-medium text-gray-500">Université de Pau et des Pays de l'Adour</div>
                 La Licence d'Informatique Générale est un diplôme de niveau Bac+3 qui offre une formation complète en informatique,
                 couvrant des domaines tels que l'algorithmique, la programmation, les systèmes d'exploitation, les bases de données, et la
@@ -546,7 +543,7 @@
                 </div>
                 <div class="dui-timeline-start">
                   <time>2020 - 2022</time>
-                  <div class="text-lg font-bold leading-snug text-gray-900">
+                  <h3 class="text-wrap text-lg font-bold leading-snug text-gray-900">
                     <a
                       href="https://formation.univ-pau.fr/fr/catalogue/sciences-technologies-sante-STS/master-XB/master-mention-informatique-L3Y98DNU/parcours-technologies-de-l-internet-L3Y98T3K.html"
                       target="_blank"
@@ -555,7 +552,7 @@
                       >
                       Master Technologies de l'internet
                     </a>
-                  </div>
+                  </h3>
                   <div class="mb-3 border-b border-gray-100 pb-3 text-sm font-medium text-gray-500">Université de Pau et des Pays de l'Adour</div>
                   Le Master Technologies de l'internet est une formation de niveau Bac+5 qui se concentre sur le génie logiciel et les
                   systèmes distribués. Ce programme vise à former des ingénieurs capables de concevoir, développer et gérer des applications
@@ -579,7 +576,7 @@
                   </div>
                   <div class="dui-timeline-end">
                     <time>Janvier - juillet 2022</time>
-                    <div class="text-lg font-bold leading-snug text-gray-900">Ingénieur stagiaire</div>
+                    <h3 class="text-wrap text-lg font-bold leading-snug text-gray-900">Ingénieur stagiaire</h3>
                     <div class="mb-3 border-b border-gray-100 pb-3 text-sm font-medium text-gray-500">Sopra Steria Pau</div>
                     Dans le cadre de mon Master, j'ai rejoint Sopra Steria pour mon stage de fin d'études. J'ai participé à la refonte d'un module de calcul avec Python, AWS et Terraform, développé des fonctions AWS Lambda pour interconnecter des applications, et contribué à la maintenance applicative et à la résolution d'incidents. À l'issue de ce stage, Sopra Steria m'a proposé un poste, que j'ai accepté avec enthousiasme.
                   </div>
@@ -598,7 +595,7 @@
                   </div>
                   <div class="dui-timeline-start">
                     <time>2022 - 2023</time>
-                    <div class="text-lg font-bold leading-snug text-gray-900">Ingénieur études et développement</div>
+                    <h3 class="text-wrap text-lg font-bold leading-snug text-gray-900">Ingénieur études et développement</h3>
                     <div class="mb-3 border-b border-gray-100 pb-3 text-sm font-medium text-gray-500">Sopra Steria Pau</div>
                     J'ai débuté en tant que développeur C#&nbsp;.NET en mission chez un acteur majeur de l'énergie, avec un usage soutenu de PL/SQL sur les bases de données des applications. Cette première année m'a permis de consolider mes compétences techniques et de découvrir des applications d'entreprise complexes, dans un environnement agile exigeant.
                   </div>
@@ -617,7 +614,7 @@
                   </div>
                   <div class="dui-timeline-end">
                     <time>2023 - 2026</time>
-                    <div class="text-lg font-bold leading-snug text-gray-900">Responsable technique</div>
+                    <h3 class="text-wrap text-lg font-bold leading-snug text-gray-900">Responsable technique</h3>
                     <div class="mb-3 border-b border-gray-100 pb-3 text-sm font-medium text-gray-500">Sopra Steria Pau</div>
                     Devenu responsable technique au sein de la même mission, j'ai conçu et développé des applications serverless sur AWS, avec une infrastructure décrite en Terraform et des déploiements automatisés (CI/CD). En parallèle du développement, j'ai pris en charge l'architecture, les revues de code et la coordination technique en Scrum et SAFe, en lien avec les métiers RH et Commerce.
                   </div>
@@ -636,7 +633,7 @@
                   </div>
                   <div class="dui-timeline-start">
                     <time>2026 - Aujourd’hui</time>
-                    <div class="text-lg font-bold leading-snug text-gray-900">Tech Lead &amp; Référent IA</div>
+                    <h3 class="text-wrap text-lg font-bold leading-snug text-gray-900">Tech Lead &amp; Référent IA</h3>
                     <div class="mb-3 border-b border-gray-100 pb-3 text-sm font-medium text-gray-500">Sopra Steria Pau</div>
                     Je suis Tech Lead de 12 projets cloud AWS, 7 en Python et 5 en C#&nbsp;.NET, et j'encadre 3 développeurs : décisions techniques, pilotage et montée en compétences, tout en continuant à développer. Également référent IA de l'agence de Pau, j'accompagne l'adoption de l'IA et j'anime des formations réunissant jusqu'à 20 collaborateurs. Je donne aussi des conférences techniques internes et interviens dans des écoles de Pau, dont CY Tech et l'UPPA, comme ambassadeur école.
                   </div>
