@@ -4,6 +4,13 @@ const path = require('path');
 const { rateLimit } = require('express-rate-limit');
 const { Resend } = require('resend');
 
+// Charge les secrets du .env, sans remplacer les variables déjà définies par PM2.
+try {
+    process.loadEnvFile(path.join(__dirname, '.env'));
+} catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+}
+
 const PORT = process.env.PORT || 3002;
 const isProduction = process.env.NODE_ENV === 'production';
 const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://hugoeribon.fr').replace(/\/$/, '');
